@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050305">
+  <meta name="description" content="A glowing lily animation.">
+  <title>Glowing Lilies</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; min-height: 100%; background: #050305; }
+    body { min-height: 100svh; display: grid; place-items: center; overflow: hidden; }
+    main { width: 100vw; height: 100svh; display: grid; place-items: center; }
+    video { display: block; width: 100%; height: 100%; object-fit: contain; background: #050305; }
+    .hint { position: fixed; left: 0; right: 0; bottom: max(12px, env(safe-area-inset-bottom)); text-align: center; color: #b8aeb5; font: 12px/1.4 system-ui, sans-serif; opacity: .55; pointer-events: none; }
+    video:focus { outline: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <video autoplay muted loop playsinline preload="auto" aria-label="Animasi bunga lily bercahaya">
+      <source src="glowing_lilies_16x9.mp4" type="video/mp4">
+      Browser kamu tidak mendukung pemutaran video HTML5.
+    </video>
+  </main>
+  <div class="hint">Glowing Lilies</div>
+  <script>
+    const video = document.querySelector('video');
+    video.play().catch(() => {
+      // Some browsers require a user gesture before autoplay.
+      document.body.addEventListener('pointerdown', () => video.play(), { once: true });
+    });
+  </script>
+</body>
+</html>
